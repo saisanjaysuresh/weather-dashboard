@@ -1,0 +1,17 @@
+{
+  "name": "skyflow-weather-dashboard",
+  "version": "1.0.0",
+  "description": "A modern, responsive weather dashboard using HTML, CSS, and Vanilla JavaScript with Open-Meteo REST API.",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y http-server -p 3000 -o"
+  },
+  "keywords": [
+    "weather",
+    "dashboard",
+    "async-javascript",
+    "rest-api"
+  ],
+  "author": "",
+  "license": "MIT"
+}

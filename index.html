@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyFlow | Premium Weather Dashboard</title>
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body class="bg-default">
+
+  <!-- Ambient background blobs for rich styling -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="spinner-container">
+      <div class="spinner"></div>
+      <p>Fetching weather insights...</p>
+    </div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="dashboard-container">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <i data-lucide="cloud-lightning" class="logo-icon"></i>
+        <h1>SkyFlow</h1>
+      </div>
+      <div class="time-area">
+        <i data-lucide="calendar" class="meta-icon"></i>
+        <span id="current-datetime">Monday, Jun 8 • 12:00 PM</span>
+      </div>
+    </header>
+
+    <!-- Error Banner -->
+    <div id="error-banner" class="error-banner hidden">
+      <div class="error-content">
+        <i data-lucide="alert-triangle" class="error-icon"></i>
+        <span id="error-message">Unable to find city. Please check spelling.</span>
+      </div>
+      <button id="error-close-btn" class="error-close-btn" aria-label="Close error message">
+        <i data-lucide="x"></i>
+      </button>
+    </div>
+
+    <!-- Main Workspace Grid -->
+    <main class="dashboard-grid">
+
+      <!-- Left Panel: Search & History -->
+      <section class="left-panel">
+
+        <!-- Search Card -->
+        <div class="glass-card search-card">
+          <h2>Search Location</h2>
+          <div class="search-form-group">
+            <div class="input-wrapper">
+              <i data-lucide="search" class="search-icon-inside"></i>
+              <input type="text" id="search-input" placeholder="Enter city name..." autocomplete="off"
+                aria-label="Search city" />
+            </div>
+            <button id="search-btn" class="primary-btn" aria-label="Perform search">
+              Search
+            </button>
+          </div>
+
+          <!-- Recent Search History -->
+          <div class="recent-searches-container">
+            <h3>Recent Searches</h3>
+            <div id="recent-searches-list" class="recent-searches-list">
+              <!-- Dynamically populated -->
+              <span class="no-history-msg">No recent searches</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Panel: Weather Data -->
+      <section class="right-panel">
+
+        <!-- Weather Detail Section (Hidden/Shown gracefully) -->
+        <div id="weather-content" class="weather-content">
+
+          <!-- Current Weather Block -->
+          <div class="glass-card current-weather-card">
+            <div class="card-header">
+              <div class="location-details">
+                <h2 id="city-display" class="city-name">London, UK</h2>
+                <p id="local-time-display" class="local-time">Local Time: 12:00 PM</p>
+              </div>
+              <button id="refresh-btn" class="icon-btn" title="Refresh Weather" aria-label="Refresh data">
+                <i data-lucide="refresh-cw"></i>
+              </button>
+            </div>
+
+            <div class="card-body">
+              <div class="temp-display">
+                <span id="temp-value" class="temp-value">--</span>
+                <span class="temp-unit">°C</span>
+              </div>
+              <div class="condition-display">
+                <div id="weather-icon-container" class="weather-icon-container">
+                  <i data-lucide="cloud-sun" id="weather-icon" class="main-weather-icon"></i>
+                </div>
+                <span id="weather-desc" class="weather-desc">Cloudy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secondary Parameters Grid -->
+          <div class="stats-grid">
+
+            <!-- Feels Like -->
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrapper feels-like-bg">
+                <i data-lucide="thermometer"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Feels Like</span>
+                <span id="feels-like-val" class="stat-value">--°C</span>
+              </div>
+            </div>
+
+            <!-- Humidity -->
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrapper humidity-bg">
+                <i data-lucide="droplets"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Humidity</span>
+                <span id="humidity-val" class="stat-value">--%</span>
+              </div>
+            </div>
+
+            <!-- Wind Speed -->
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrapper wind-bg">
+                <i data-lucide="wind"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Wind Speed</span>
+                <span id="wind-speed-val" class="stat-value">-- km/h</span>
+              </div>
+            </div>
+
+            <!-- Visibility -->
+            <div class="glass-card stat-card">
+              <div class="stat-icon-wrapper visibility-bg">
+                <i data-lucide="eye"></i>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Visibility</span>
+                <span id="visibility-val" class="stat-value">-- km</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>SkyFlow Weather Dashboard &bull;
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+
+</html>

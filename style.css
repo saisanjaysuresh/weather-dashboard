@@ -1,0 +1,903 @@
+/* ==========================================================================
+   1. VARIABLES & DESIGN SYSTEM
+   ========================================================================== */
+:root {
+  /* Font Family */
+  --font-main: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* HSL Colors: Slate Dark Theme Default */
+  --hue: 220;
+  --bg-primary: hsl(var(--hue), 24%, 7%);
+  --bg-card: hsla(var(--hue), 20%, 15%, 0.45);
+  --border-card: hsla(var(--hue), 20%, 30%, 0.25);
+  --text-primary: hsl(var(--hue), 15%, 95%);
+  --text-secondary: hsl(var(--hue), 12%, 70%);
+  --text-muted: hsl(var(--hue), 10%, 50%);
+  
+  /* Primary Accent: Radiant Indigo/Blue */
+  --accent-color: hsl(230, 85%, 65%);
+  --accent-glow: hsla(230, 85%, 65%, 0.35);
+  --accent-hover: hsl(230, 90%, 70%);
+
+  /* UI Feedback Colors */
+  --color-error: hsl(0, 85%, 60%);
+  --color-error-bg: hsla(0, 85%, 15%, 0.8);
+  --color-success: hsl(145, 80%, 50%);
+
+  /* Background Ambient Blobs Defaults */
+  --blob1-color: hsla(220, 85%, 45%, 0.4);
+  --blob2-color: hsla(260, 80%, 45%, 0.3);
+  --blob3-color: hsla(190, 80%, 40%, 0.25);
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Border Radii */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+}
+
+/* ==========================================================================
+   2. DYNAMIC WEATHER THEMING OVERRIDES
+   ========================================================================== */
+
+/* Sunny / Clear Weather */
+body.bg-sunny {
+  --hue: 35;
+  --bg-primary: hsl(35, 20%, 8%);
+  --bg-card: hsla(35, 20%, 16%, 0.4);
+  --border-card: hsla(35, 20%, 35%, 0.2);
+  --accent-color: hsl(35, 90%, 55%);
+  --accent-glow: hsla(35, 90%, 55%, 0.3);
+  --accent-hover: hsl(35, 95%, 60%);
+  --blob1-color: hsla(20, 90%, 40%, 0.35);
+  --blob2-color: hsla(45, 95%, 40%, 0.3);
+  --blob3-color: hsla(8, 85%, 45%, 0.2);
+}
+
+/* Cloudy / Foggy Weather */
+body.bg-cloudy {
+  --hue: 200;
+  --bg-primary: hsl(200, 15%, 8%);
+  --bg-card: hsla(200, 15%, 18%, 0.45);
+  --border-card: hsla(200, 15%, 35%, 0.25);
+  --accent-color: hsl(200, 60%, 55%);
+  --accent-glow: hsla(200, 60%, 55%, 0.25);
+  --accent-hover: hsl(200, 70%, 60%);
+  --blob1-color: hsla(200, 40%, 40%, 0.3);
+  --blob2-color: hsla(220, 30%, 45%, 0.25);
+  --blob3-color: hsla(180, 30%, 40%, 0.2);
+}
+
+/* Rainy / Drizzle Weather */
+body.bg-rainy {
+  --hue: 210;
+  --bg-primary: hsl(210, 20%, 6%);
+  --bg-card: hsla(210, 20%, 15%, 0.4);
+  --border-card: hsla(210, 20%, 30%, 0.2);
+  --accent-color: hsl(210, 80%, 50%);
+  --accent-glow: hsla(210, 80%, 50%, 0.3);
+  --accent-hover: hsl(210, 90%, 58%);
+  --blob1-color: hsla(210, 70%, 30%, 0.4);
+  --blob2-color: hsla(225, 60%, 25%, 0.3);
+  --blob3-color: hsla(190, 50%, 35%, 0.25);
+}
+
+/* Snowy Weather */
+body.bg-snowy {
+  --hue: 195;
+  --bg-primary: hsl(195, 25%, 8%);
+  --bg-card: hsla(195, 25%, 16%, 0.4);
+  --border-card: hsla(195, 25%, 35%, 0.25);
+  --accent-color: hsl(195, 80%, 60%);
+  --accent-glow: hsla(195, 80%, 60%, 0.3);
+  --accent-hover: hsl(195, 90%, 70%);
+  --blob1-color: hsla(195, 60%, 45%, 0.3);
+  --blob2-color: hsla(210, 50%, 50%, 0.25);
+  --blob3-color: hsla(180, 50%, 45%, 0.2);
+}
+
+/* Stormy Weather */
+body.bg-stormy {
+  --hue: 270;
+  --bg-primary: hsl(270, 22%, 5%);
+  --bg-card: hsla(270, 22%, 14%, 0.4);
+  --border-card: hsla(270, 22%, 32%, 0.2);
+  --accent-color: hsl(270, 85%, 60%);
+  --accent-glow: hsla(270, 85%, 60%, 0.3);
+  --accent-hover: hsl(270, 95%, 65%);
+  --blob1-color: hsla(270, 80%, 25%, 0.4);
+  --blob2-color: hsla(290, 70%, 20%, 0.3);
+  --blob3-color: hsla(240, 75%, 30%, 0.25);
+}
+
+/* Night Weather (Clear/Cloudy Night) */
+body.bg-night {
+  --hue: 240;
+  --bg-primary: hsl(240, 35%, 4%);
+  --bg-card: hsla(240, 30%, 10%, 0.45);
+  --border-card: hsla(240, 30%, 25%, 0.2);
+  --accent-color: hsl(240, 80%, 65%);
+  --accent-glow: hsla(240, 80%, 65%, 0.25);
+  --accent-hover: hsl(240, 90%, 75%);
+  --blob1-color: hsla(240, 90%, 15%, 0.5);
+  --blob2-color: hsla(265, 80%, 15%, 0.35);
+  --blob3-color: hsla(220, 80%, 20%, 0.3);
+}
+
+/* ==========================================================================
+   3. GENERAL STYLES & LAYOUT RESET
+   ========================================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background-color var(--transition-slow);
+}
+
+/* Ambient Blobs in Background */
+.blob {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: -1;
+  opacity: 0.6;
+  pointer-events: none;
+  transition: background var(--transition-slow);
+}
+
+.blob-1 {
+  top: -100px;
+  left: -100px;
+  background: var(--blob1-color);
+  animation: float-blob-1 25s infinite alternate ease-in-out;
+}
+
+.blob-2 {
+  bottom: -150px;
+  right: -50px;
+  background: var(--blob2-color);
+  animation: float-blob-2 20s infinite alternate ease-in-out;
+}
+
+.blob-3 {
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--blob3-color);
+  width: 300px;
+  height: 300px;
+  animation: float-blob-3 30s infinite alternate ease-in-out;
+}
+
+/* Keyframe Animations for Blobs */
+@keyframes float-blob-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(120px, 80px) scale(1.15); }
+}
+
+@keyframes float-blob-2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-100px, -80px) scale(0.9); }
+}
+
+@keyframes float-blob-3 {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-30%, -40%) rotate(360deg) scale(1.2); }
+}
+
+/* ==========================================================================
+   4. GLASSMORPHISM BASE COMPONENT
+   ========================================================================= */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 24px;
+  transition: border-color var(--transition-normal), 
+              background var(--transition-normal), 
+              transform var(--transition-fast), 
+              box-shadow var(--transition-fast);
+}
+
+/* ==========================================================================
+   5. LOADING OVERLAY & SPINNER
+   ========================================================================= */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--transition-normal);
+}
+
+.loading-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  border-top-color: var(--accent-color);
+  animation: spin 0.8s linear infinite;
+  box-shadow: 0 0 15px var(--accent-glow);
+}
+
+.spinner-container p {
+  color: var(--text-primary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  animation: pulse-text 1.5s infinite ease-in-out;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-text {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* ==========================================================================
+   6. ERROR BANNER
+   ========================================================================= */
+.error-banner {
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error);
+  border-radius: var(--radius-sm);
+  padding: 14px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  animation: slide-down 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow: 0 4px 20px rgba(255, 0, 0, 0.15);
+}
+
+.error-banner.hidden {
+  display: none;
+}
+
+.error-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.error-icon {
+  color: var(--color-error);
+  flex-shrink: 0;
+}
+
+#error-message {
+  color: hsl(0, 100%, 90%);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.error-close-btn {
+  background: transparent;
+  border: none;
+  color: hsl(0, 100%, 90%);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  transition: background var(--transition-fast);
+}
+
+.error-close-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+@keyframes slide-down {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ==========================================================================
+   7. MAIN CONTAINER & STRUCTURE
+   ========================================================================= */
+.dashboard-container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* App Header */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5px;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  color: var(--accent-color);
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+}
+
+.logo-area h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.time-area {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border-card);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.meta-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-color);
+}
+
+/* Dashboard Grid Layout */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
+}
+
+/* Panels */
+.left-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.right-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* ==========================================================================
+   8. COMPONENT: SEARCH CARD
+   ========================================================================= */
+.search-card h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.search-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon-inside {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  transition: color var(--transition-fast);
+}
+
+#search-input {
+  width: 100%;
+  background: hsla(var(--hue), 20%, 8%, 0.5);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px 12px 42px;
+  color: var(--text-primary);
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color var(--transition-fast), 
+              box-shadow var(--transition-fast);
+}
+
+#search-input::placeholder {
+  color: var(--text-muted);
+}
+
+#search-input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+#search-input:focus + .search-icon-inside {
+  color: var(--accent-color);
+}
+
+/* Buttons */
+.primary-btn {
+  background: var(--accent-color);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), 
+              transform var(--transition-fast), 
+              box-shadow var(--transition-fast);
+  box-shadow: 0 4px 12px var(--accent-glow);
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px var(--accent-glow);
+}
+
+.primary-btn:active {
+  transform: translateY(1px);
+}
+
+/* Recent Search badges */
+.recent-searches-container {
+  margin-top: 24px;
+}
+
+.recent-searches-container h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+
+.recent-searches-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.no-history-msg {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.history-pill {
+  background: hsla(var(--hue), 20%, 15%, 0.6);
+  border: 1px solid var(--border-card);
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+}
+
+.history-pill:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px var(--accent-glow);
+}
+
+.history-pill:active {
+  transform: translateY(1px);
+}
+
+/* ==========================================================================
+   9. COMPONENT: WEATHER CONTENT
+   ========================================================================= */
+.weather-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Current Weather Card */
+.current-weather-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle gloss overlay */
+.current-weather-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.city-name {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+.local-time {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+/* Icon Button (Refresh) */
+.icon-btn {
+  background: hsla(var(--hue), 20%, 30%, 0.15);
+  border: 1px solid var(--border-card);
+  color: var(--text-primary);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.icon-btn:hover {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transform: rotate(45deg);
+}
+
+.icon-btn:active {
+  transform: rotate(45deg) scale(0.95);
+}
+
+.icon-btn i {
+  width: 18px;
+  height: 18px;
+}
+
+.card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.temp-display {
+  display: flex;
+  align-items: flex-start;
+}
+
+.temp-value {
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -2px;
+}
+
+.temp-unit {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-top: 8px;
+  margin-left: 2px;
+  color: var(--accent-color);
+}
+
+.condition-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.weather-icon-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: hsla(var(--hue), 20%, 25%, 0.2);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 1px solid var(--border-card);
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+.main-weather-icon {
+  width: 44px;
+  height: 44px;
+  color: var(--accent-color);
+  filter: drop-shadow(0 0 8px var(--accent-glow));
+  animation: slow-float 4s infinite ease-in-out;
+}
+
+.weather-desc {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+@keyframes slow-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* ==========================================================================
+   10. SECONDARY METRICS GRID
+   ========================================================================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+}
+
+.stat-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon-wrapper i {
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+}
+
+/* Stat Icon Colored Backgrounds */
+.feels-like-bg {
+  background: linear-gradient(135deg, hsl(10, 85%, 60%), hsl(25, 90%, 55%));
+  box-shadow: 0 4px 12px hsla(20, 85%, 60%, 0.3);
+}
+
+.humidity-bg {
+  background: linear-gradient(135deg, hsl(190, 85%, 55%), hsl(210, 85%, 50%));
+  box-shadow: 0 4px 12px hsla(200, 85%, 55%, 0.3);
+}
+
+.wind-bg {
+  background: linear-gradient(135deg, hsl(150, 75%, 45%), hsl(170, 75%, 40%));
+  box-shadow: 0 4px 12px hsla(160, 75%, 45%, 0.3);
+}
+
+.visibility-bg {
+  background: linear-gradient(135deg, hsl(265, 80%, 60%), hsl(285, 80%, 55%));
+  box-shadow: 0 4px 12px hsla(275, 80%, 60%, 0.3);
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.stat-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   11. APP FOOTER
+   ========================================================================= */
+.app-footer {
+  text-align: center;
+  padding: 15px 0 5px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   12. RESPONSIVE MEDIA QUERIES
+   ========================================================================= */
+
+/* Tablets and Smaller Screens */
+@media (max-width: 820px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+  }
+  
+  .time-area {
+    align-self: flex-start;
+  }
+  
+  .logo-area h1 {
+    font-size: 1.6rem;
+  }
+
+  .blob-1 {
+    width: 250px;
+    height: 250px;
+  }
+  
+  .blob-2 {
+    width: 250px;
+    height: 250px;
+  }
+
+  .blob-3 {
+    display: none;
+  }
+}
+
+/* Mobile Viewports */
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .dashboard-container {
+    gap: 16px;
+  }
+
+  .glass-card {
+    padding: 20px;
+    border-radius: var(--radius-sm);
+  }
+
+  .city-name {
+    font-size: 1.75rem;
+  }
+
+  .temp-value {
+    font-size: 4.2rem;
+  }
+
+  .temp-unit {
+    font-size: 1.5rem;
+  }
+
+  .weather-icon-container {
+    width: 68px;
+    height: 68px;
+  }
+
+  .main-weather-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 14px 16px;
+  }
+  
+  .search-form-group {
+    flex-direction: column;
+  }
+  
+  .primary-btn {
+    width: 100%;
+  }
+}
